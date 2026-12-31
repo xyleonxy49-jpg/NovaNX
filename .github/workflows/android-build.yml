@@ -31,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build ccache
+          sudo apt-get install -y ninja-build ccache glslang-tools
           sdkmanager "cmake;3.31.6" "ndk;30.0.16138531"
 
       - name: Build Android APK
