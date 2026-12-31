@@ -36,8 +36,11 @@ jobs:
 
       - name: Build Android APK
         run: |
-          bash .ci/android/build.sh -t standard -b Debug -DYUZU_USE_BUNDLED_SDL3=ON
-
+           cd src/android
+           chmod +x gradlew
+           ./gradlew ':app:configureCMakeDebug[arm64-v8a]' -PYUZU_ANDROID_ARGS="-DYUZU_USE_BUNDLED_SDL3=ON"
+           cd ../..
+           bash .ci/android/build.sh -t standard -b Debug -DYUZU_USE_BUNDLED_SDL3=ON
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
